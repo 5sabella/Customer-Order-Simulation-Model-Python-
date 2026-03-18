@@ -1,0 +1,66 @@
+name = input("Hello, what is your name?") # Ask for user's name and is then stored in variable 'name'
+print("Hello, " + name + "! Welcome and thank you for visiting The Pizza Shop") # Greet the user by name by printing a welcome message and adding the 'name' variable to the string
+
+menu_toppings = ["Cheese", "Pepperoni", "Onions", "Peppers", "Mushrooms", "Herbs", "Pineapple", "Sweetcorn", "Chicken", "Sausage"] # List of available pizza toppings stored in the variable 'menu_toppings'
+pizzasize = ["Small", "Large"] # List of available pizza sizes stored in the variable 'pizzasize'
+
+while True: # Here, I've added a While loop to ensure the user selects a valid pizza size
+    size = input("What size pizza would you like? Small or Large? ") # Ask the user for their desired pizza size and store it in the variable 'size'
+    if size in pizzasize: # Check if the user's input is valid by seeing if it exists in the 'pizzasize' list, hence the if statement that I've added
+        break # If the input is valid, break out of the loop
+    else: # If the input is not valid, print an error message and prompt the user to choose again, hence the else statement
+        print("Sorry, we only have Small or Large pizzas. Please choose again.") # Printed error message for invalid input
+
+print("Great! You have chosen a " + size + " pizza.") # Here, I am confirming the user's pizza size choice by printing a message that includes the 'size' variable
+
+print("Here are the available toppings:" + str(menu_toppings)) # I've displayed the available toppings by printing the 'menu_toppings' list and using str() to convert the list to a string for better readability
+for topping in menu_toppings: # Loop through each topping in the 'menu_toppings' list
+    print("- " + topping) # Print each topping with a dash for better formatting
+
+print("You can choose up to 6 toppings for your pizza. The first one being free!") # Inform the user about the topping selection limit and pricing by printing a message
+print("Type 'done' when you have finished selecting your toppings.") # Instruct the user on how to finish their topping selection by printing a message
+
+selected_toppings = [] # Here, I've created an empty list called 'selected_toppings' to store the user's chosen toppings for their pizza, which will be used later to calculate the total price and display the final order summary
+
+while len(selected_toppings) < 6: # While loop to allow the user to select up to 6 toppings, and the len function checks the number of toppings already selected
+    pick = input("Please enter a topping: ") # Prompt the user to enter a topping and store their input in the variable 'pick'
+
+    if pick == "done": # Check if the user has finished selecting toppings by typing 'done'
+        break # If the user types 'done', break out of the loop
+
+    if pick not in menu_toppings: # Check if the user's chosen topping is valid by seeing if it exists in the 'menu_toppings' list using the not in operator
+        print("Sorry, we don't have that topping. Please choose from the menu.") # I've printed an error message for invalid topping choices
+        continue # If the topping is invalid, continue to the next iteration of the loop to prompt the user again
+    else: # If the topping is valid, proceed to the else statement
+        selected_toppings.append(pick) # Add the valid topping to the 'selected_toppings' list using the append() method
+        print(pick + " has been added to your pizza.") # Confirm the addition of the topping by printing a message that includes the 'pick' variable
+    
+    if size =="Small": # Here, I've added an if statement to determine the base price of the pizza based on its size
+        base_price = 7 # Set base price for small pizza at £7
+    else: # If the size is not small, it must be large
+        base_price = 10 # Set base price for large pizza at £10
+
+    t_count = len(selected_toppings) # Count the number of selected toppings using the len() function and store it in the variable 't_count'
+
+    if t_count <=1: # Determine the topping price based on the number of selected toppings using if-elif-else statements
+        topping_price = 0 # First topping is free
+    elif t_count == 2: # Second topping costs £1
+        topping_price = 1  # Second topping costs £1
+    elif t_count == 3: # Third topping costs £2
+        topping_price = 2 # Third topping costs £2
+    elif t_count == 4: # Fourth topping costs £2.80
+        topping_price = 2.8 # Fourth topping costs £2.80
+    elif t_count == 5: # Fifth topping costs £3.60
+        topping_price = 3.6 # Fifth topping costs £3.60
+    else: # Else statement here covers the case where there are 6 toppings
+        topping_price = 4.4 # Sixth topping costs £4.40
+
+    total_price = base_price + topping_price # Calculate the total price by adding the base price and topping price, and store it in the variable 'total_price'
+
+    print("You have chosen a " + size + " pizza with the following toppings: " + ", ".join(selected_toppings)) # Print the user's pizza order summary, including size and selected toppings, using the join() method to format the toppings list as a string
+    print(selected_toppings) # Print the list of selected toppings for confirmation
+    print("Your total price is: £" + str(total_price)) # Print the total price of the pizza order, converting the 'total_price' variable to a string for concatenation
+print("Thank you for your order, " + name + "! Your pizza will be ready soon.") # Finally, thank the user for their order by printing a message that includes their name stored in the 'name' variable, the concatenation of strings and variables is used throughout the code to create informative messages for the user.
+
+
+
